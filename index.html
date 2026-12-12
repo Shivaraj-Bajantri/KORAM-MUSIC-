@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#09090f" />
+  <meta name="description" content="KORAM MUSIC — Discover and enjoy music." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <title>KORAM MUSIC</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Koram Music home"><span class="brand-mark">♫</span><span>KORAM <b>MUSIC</b></span></a>
+      <button class="avatar" id="profileBtn" aria-label="Profile">K</button>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <p class="eyebrow">YOUR MUSIC UNIVERSE</p>
+        <h1>Feel every<br><span>beat.</span></h1>
+        <p class="hero-copy">Discover independent artists and the music you love.</p>
+        <button class="primary" id="exploreBtn">Explore music <span>→</span></button>
+        <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      </section>
+      <section class="section">
+        <div class="section-heading"><div><h2>Made for you</h2><p>Featured tracks</p></div><span class="muted">DEMO CATALOGUE</span></div>
+        <div id="trackList" class="track-list"></div>
+      </section>
+      <section class="section">
+        <div class="section-heading"><div><h2>Explore genres</h2><p>Find your sound</p></div></div>
+        <div class="genres">
+          <button class="genre" data-genre="Kannada">Kannada <span>ಕನ್ನಡ</span></button>
+          <button class="genre" data-genre="Folk">Folk <span>Village beats</span></button>
+          <button class="genre" data-genre="Rap">Rap <span>Flow & rhythm</span></button>
+          <button class="genre" data-genre="Romantic">Romantic <span>Love songs</span></button>
+        </div>
+      </section>
+      <section class="section artist-card">
+        <div><p class="eyebrow">FOR CREATORS</p><h2>Your music.<br> Your audience.</h2><p>Artist upload tools are coming after secure account and rights verification setup.</p></div>
+        <button class="outline" id="artistBtn">Artist Studio</button>
+      </section>
+    </main>
+    <main id="searchView" class="hidden">
+      <section class="section search-section"><h1>Search</h1><p class="muted">Songs, artists and genres</p><input id="searchInput" type="search" placeholder="What do you want to play?" autocomplete="off"><div id="searchResults" class="track-list"></div></section>
+    </main>
+    <main id="libraryView" class="hidden">
+      <section class="section"><h1>Your Library</h1><p class="muted">Your music collection</p><div class="library-item">♡ <span><b>Liked Songs</b><small>Your favourite tracks</small></span></div><div class="library-item">▤ <span><b>Your Playlists</b><small>Create and organise playlists</small></span></div><div class="library-item">↓ <span><b>Downloads</b><small>Offline listening — planned</small></span></div></section>
+    </main>
+    <main id="artistView" class="hidden">
+      <section class="section"><p class="eyebrow">KORAM CREATOR TOOLS</p><h1>Artist Studio</h1><p class="muted">A home for independent music creators.</p><div class="studio-panel"><div class="studio-icon">♫</div><h2>Release your sound</h2><p>Artist registration, secure uploads, song review and royalty reporting will be added in the backend stage.</p><button class="primary" id="artistInfoBtn">How artist uploads work</button></div></section>
+    </main>
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-btn active" data-view="home"><span>⌂</span>Home</button>
+      <button class="nav-btn" data-view="search"><span>⌕</span>Search</button>
+      <button class="nav-btn" data-view="library"><span>▤</span>Library</button>
+      <button class="nav-btn" data-view="artist"><span>♫</span>Artist</button>
+    </nav>
+    <section class="player hidden" id="player">
+      <div class="player-top"><div class="art-thumb" id="playerArt">♫</div><div class="player-meta"><b id="playerTitle">Choose a song</b><small id="playerArtist">KORAM MUSIC</small></div><button id="likeBtn" class="icon-btn" aria-label="Like">♡</button><button id="closePlayer" class="icon-btn" aria-label="Close player">⌄</button></div>
+      <audio id="audio" preload="none"></audio>
+      <div class="progress-row"><span id="currentTime">0:00</span><input id="progress" type="range" min="0" max="100" value="0"><span id="duration">0:00</span></div>
+      <div class="controls"><button id="prevBtn" class="icon-btn">|◀</button><button id="playBtn" class="play-btn">▶</button><button id="nextBtn" class="icon-btn">▶|</button></div>
+      <p class="player-note" id="playerNote">Demo track. Add a licensed audio URL to enable playback.</p>
+    </section>
+    <div id="toast" role="status" class="toast"></div>
+  </div>
+  <script type="module" src="/src.js"></script>
+</body>
+</html>
